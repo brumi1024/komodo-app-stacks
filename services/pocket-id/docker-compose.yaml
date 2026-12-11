@@ -17,6 +17,7 @@ services:
       TZ: ${TZ}
     volumes:
       - ${CONFIG_DIR}/pocket-id/data:/app/data
+      - cache:/app/cache
     networks:
       - vps-ingress
     healthcheck:
@@ -36,6 +37,9 @@ services:
       - kuma.pocket-id.http.url=http://pocket-id:1411/healthz
       - kuma.pocket-id.http.interval=60
       - kuma.__site="pocket-id"
+
+volumes:
+  cache:
 
 networks:
   vps-ingress:
