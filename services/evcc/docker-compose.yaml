@@ -3,7 +3,7 @@ name: "evcc"
 services:
   evcc:
     container_name: evcc
-    image: evcc/evcc:0.320.0
+    image: evcc/evcc:0.321.0
     command:
       - evcc
     ports:
