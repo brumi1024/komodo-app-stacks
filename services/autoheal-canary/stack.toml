@@ -1,0 +1,20 @@
+[[stack]]
+name = "autoheal-canary"
+tags = ["monitoring", "test"]
+
+[stack.config]
+server = "docker"
+poll_for_updates = false
+auto_update = false
+destroy_before_deploy = false
+linked_repo = "app-stacks"
+env_file_path = ".env.autoheal-canary"
+file_paths = [
+    "services/autoheal-canary/docker-compose.yaml",
+]
+
+environment = """
+TZ=[[TZ]]
+TAILNET=[[OP__KOMODO__COMMON__TAILNET]]
+PORT_AUTOHEAL_CANARY=[[PORT_AUTOHEAL_CANARY]]
+"""

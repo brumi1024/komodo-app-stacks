@@ -181,6 +181,12 @@ value = "8082"
 is_secret = false
 
 [[variable]]
+name = "PORT_AUTOHEAL_CANARY"
+description = "Throwaway autoheal canary HTTP port"
+value = "18099"
+is_secret = false
+
+[[variable]]
 name = "PORT_TAUTULLI_HTTP"
 description = "Tautulli HTTP port"
 value = "8181"
