@@ -22,6 +22,7 @@ services:
       AUTOKUMA__ENV__NTFY_ACCESS_TOKEN: ${AUTOKUMA__ENV__NTFY_ACCESS_TOKEN}
       # The static resolver monitors address the DNS nodes by MagicDNS name.
       AUTOKUMA__ENV__TAILNET: ${AUTOKUMA__ENV__TAILNET}
+      AUTOKUMA__ENV__AGENT_HUB_WEBHOOK_TOKEN: ${AUTOKUMA__ENV__AGENT_HUB_WEBHOOK_TOKEN}
       AUTOKUMA__ENV__PORT_SOCKY_PROXY: ${AUTOKUMA__ENV__PORT_SOCKY_PROXY}
       # Default monitor settings applied to every monitor this instance creates.
       # The static ntfy provider is reconciled from config/ntfy.json.
@@ -54,7 +55,7 @@ services:
         {{ args[0] }}.{{ type }}.tag_names: [{"name": "site", "value": "{{ site }}"}, {"name": "host", "value": "{{ host }}"}]
         {%- if site != "unknown" %}
         {{ args[0] }}.{{ type }}.parent_name: host-{{ host }}
-        {{ args[0] }}.{{ type }}.notification_name_list: []
+        {{ args[0] }}.{{ type }}.notification_name_list: ["agent-hub-diagnose"]
         {%- endif %}
     volumes:
       - ${CONFIG_DIR}/autokuma/${AUTOKUMA_INSTANCE}/data:/data
