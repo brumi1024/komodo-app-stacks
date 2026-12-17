@@ -1,0 +1,18 @@
+name: "autoheal-canary"
+
+# Throwaway target for proving agent-hub's automatic restart; remove once proven.
+services:
+  autoheal-canary:
+    image: traefik/whoami:v1.12.0
+    container_name: autoheal-canary
+    restart: unless-stopped
+    ports:
+      - ${PORT_AUTOHEAL_CANARY:-18099}:80
+    environment:
+      - TZ=${TZ}
+    labels:
+      - kuma.autohealcanary.http.name=autoheal-canary
+      - kuma.autohealcanary.http.url=http://docker.${TAILNET}:${PORT_AUTOHEAL_CANARY}/health
+      - kuma.autohealcanary.http.interval=60
+      - kuma.autohealcanary.http.max_retries=1
+      - kuma.__site="autohealcanary"
