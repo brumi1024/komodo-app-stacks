@@ -21,6 +21,7 @@ services:
       NTFY_AUTH_DEFAULT_ACCESS: deny-all
       NTFY_ENABLE_SIGNUP: "false"
       NTFY_ENABLE_LOGIN: "true"
+      NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
     networks:
       - vps-ingress
     healthcheck:
