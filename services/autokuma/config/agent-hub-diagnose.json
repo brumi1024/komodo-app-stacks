@@ -1,0 +1,13 @@
+{
+  "type": "notification",
+  "active": true,
+  "isDefault": false,
+  "name": "agent-hub diagnose",
+  "config": {
+    "type": "webhook",
+    "applyExisting": false,
+    "webhookURL": "https://agent-hub.{{ get_env(name='AUTOKUMA__ENV__TAILNET') | json_escape }}:8443/webhooks/alerts",
+    "webhookContentType": "json",
+    "webhookAdditionalHeaders": "{\"X-Gitlab-Token\": \"{{ get_env(name='AUTOKUMA__ENV__AGENT_HUB_WEBHOOK_TOKEN') | json_escape | json_escape }}\"}"
+  }
+}
