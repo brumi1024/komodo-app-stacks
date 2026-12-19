@@ -43,4 +43,5 @@ IMMICH_API_AUTH_TOKEN=[[OP__KOMODO__IMMICH__IMMICH_API_AUTH_TOKEN]]
 # Storage configuration
 PHOTOS_DIR=[[BLACKBOX_DIR]]/photos
 DB_DATA_LOCATION=[[CONFIG_DIR]]/immich/postgres
+CACHE_DIR=[[CONFIG_DIR]]/immich/cache
 """
