@@ -46,7 +46,7 @@ services:
       - homepage.description=Request Management
       - homepage.widget.type=seerr
       - homepage.widget.url=http://docker.${TAILNET}:${PORT_SEERR_HTTP}
-      - homepage.widget.key=${PLEX_AUTH_TOKEN}
+      - homepage.widget.key=${SEERR_API_KEY}
       # AutoKuma → central Uptime Kuma. /api/v1/status is unauth + 200.
       - kuma.seerr.http.name=Jellyseerr
       - kuma.seerr.http.url=http://docker.${TAILNET}:${PORT_SEERR_HTTP}/api/v1/status
