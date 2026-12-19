@@ -18,7 +18,7 @@ services:
       - homepage.href=https://prowlarr.home.${DOMAIN}
       - homepage.description=Indexer
       - homepage.widget.type=prowlarr
-      - homepage.widget.url=http://prowlarr.home.${DOMAIN}
+      - homepage.widget.url=http://docker.${TAILNET}:${PORT_PROWLARR_HTTP}
       - homepage.widget.key=${PROWLARR_API_AUTH_TOKEN}
       # AutoKuma → central Uptime Kuma.
       - kuma.prowlarr.http.name=Prowlarr
@@ -45,7 +45,7 @@ services:
       - homepage.href=https://seerr.home.${DOMAIN}
       - homepage.description=Request Management
       - homepage.widget.type=seerr
-      - homepage.widget.url=http://seerr.home.${DOMAIN}
+      - homepage.widget.url=http://docker.${TAILNET}:${PORT_SEERR_HTTP}
       - homepage.widget.key=${PLEX_AUTH_TOKEN}
       # AutoKuma → central Uptime Kuma. /api/v1/status is unauth + 200.
       - kuma.seerr.http.name=Jellyseerr
@@ -81,7 +81,7 @@ services:
       - homepage.icon=qbittorrent.svg
       - homepage.href=https://qbittorrent.home.${DOMAIN}
       - homepage.widget.type=qbittorrent
-      - homepage.widget.url=http://qbittorrent.home.${DOMAIN}
+      - homepage.widget.url=http://docker.${TAILNET}:${PORT_QBITTORRENT_HTTP}
       - homepage.widget.enableLeechProgress=true
       # AutoKuma → central Uptime Kuma. /api/v2/app/version returns 200 unauth-needed
       - kuma.qbittorrent.http.name=qBittorrent
@@ -117,7 +117,7 @@ services:
       - homepage.href=https://radarr.home.${DOMAIN}
       - homepage.description=Movie Requests
       - homepage.widget.type=radarr
-      - homepage.widget.url=http://radarr.home.${DOMAIN}
+      - homepage.widget.url=http://docker.${TAILNET}:${PORT_RADARR_HTTP}
       - homepage.widget.key=${RADARR_API_AUTH_TOKEN}
       # AutoKuma → central Uptime Kuma.
       - kuma.radarr.http.name=Radarr
@@ -149,7 +149,7 @@ services:
       - homepage.href=https://sonarr.home.${DOMAIN}
       - homepage.description=TV Show Requests
       - homepage.widget.type=sonarr
-      - homepage.widget.url=http://sonarr.home.${DOMAIN}
+      - homepage.widget.url=http://docker.${TAILNET}:${PORT_SONARR_HTTP}
       - homepage.widget.key=${SONARR_API_AUTH_TOKEN}
       # AutoKuma → central Uptime Kuma.
       - kuma.sonarr.http.name=Sonarr

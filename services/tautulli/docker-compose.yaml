@@ -14,7 +14,7 @@ services:
       - homepage.href=https://tautulli.home.${DOMAIN}
       - homepage.description=Home Tautulli
       - homepage.widget.type=tautulli
-      - homepage.widget.url=http://tautulli.home.${DOMAIN}
+      - homepage.widget.url=http://docker.${TAILNET}:${PORT_TAUTULLI_HTTP}
       - homepage.widget.key=${TAUTULLI_API_AUTH_TOKEN}
       - homepage.widget.enableUser=true
       - homepage.widget.showEpisodeNumber=true
