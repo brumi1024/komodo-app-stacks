@@ -20,6 +20,7 @@ DOCKER_SOCKET_PROXY = ROOT / "services/proxy/docker-compose.yaml"
 VOLUMES_KEY = re.compile(r"^(\s*)volumes:\s*$")
 LIST_ITEM = re.compile(r"^(\s*)-\s+(.*)$")
 INTERPOLATION = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)([^}]*)\}")
+BUILD_KEY = re.compile(r"^\s+build:", re.MULTILINE)
 
 
 def resolve_path(path: str, run_directory: Path) -> Path:
@@ -160,12 +161,31 @@ def validate_stack_file(stack_file: Path) -> list[str]:
                 errors.append(
                     f"{stack_file.relative_to(ROOT)}: missing {path.relative_to(ROOT)}"
                 )
-            if config_file.get("requires", "None").lower() == "redeploy":
+            if config_file.get("requires", "None").lower() == "redeploy" and not (
+                config.get("run_build") and path.name == "Dockerfile"
+            ):
                 errors.append(
                     f"{stack_file.relative_to(ROOT)}: config file "
-                    f"{config_file['path']} requires Redeploy, which Komodo runs "
-                    "as a plain compose up that leaves the container untouched; "
-                    'use requires = "Restart"'
+                    f"{config_file['path']} requires Redeploy, which only a "
+                    "build input of a run_build stack needs; a file the "
+                    'service reads at start uses requires = "Restart"'
+                )
+
+        if any(
+            BUILD_KEY.search(path.read_text()) for path in compose_files if path.is_file()
+        ):
+            dockerfile_redeploys = [
+                config_file
+                for config_file in config.get("config_files", [])
+                if Path(config_file["path"]).name == "Dockerfile"
+                and config_file.get("requires", "None").lower() == "redeploy"
+            ]
+            if not config.get("run_build") or not dockerfile_redeploys:
+                errors.append(
+                    f"{stack_file.relative_to(ROOT)}: a stack that builds its "
+                    "image needs run_build = true and its Dockerfile as a "
+                    'config file with requires = "Redeploy", or Komodo never '
+                    "rebuilds it"
                 )
 
         env_file_path = config.get("env_file_path")

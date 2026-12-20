@@ -95,6 +95,12 @@
       "groupName": "Caddy build"
     },
     {
+      "description": "The Caddy version is the ARG default in the Caddy build's Dockerfile and is tracked by the regex manager below; the dockerfile manager would read the same ARG through the two FROM lines.",
+      "matchManagers": ["dockerfile"],
+      "matchFileNames": ["services/caddy/caddy-build/Dockerfile"],
+      "enabled": false
+    },
+    {
       "description": "A Postgres major is a data migration, not an image swap: the server refuses to start on a data directory written by an older major, and 18+ also moved the cluster into a major-versioned subdirectory of the mount. Renovate sees neither, so it reads a major as an ordinary tag bump. Bump this by hand alongside a dump and restore. Minor and patch stay tracked.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["docker.io/library/postgres"],
@@ -156,6 +162,12 @@
       "customType": "regex",
       "managerFilePatterns": ["/^common-vars\\.toml$/"],
       "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+value = \"(?<currentValue>[^\"]+)\""]
+    },
+    {
+      "description": "Versions pinned as a Dockerfile ARG default, marked with a renovate comment like the Komodo variables above.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^services/caddy/caddy-build/Dockerfile$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+ARG [A-Z_]+=(?<currentValue>\\S+)"]
     },
     {
       "description": "xcaddy plugin pins in the Caddy build. depName keeps any subpackage so the line is rewritten intact; packageName drops it so the go datasource resolves.",
