@@ -11,8 +11,9 @@ whitelist:
     # retries. Only 403s reach the decision lookup, keeping it off the hot path.
     - "evt.Meta.http_status == '403' && GetDecisionsCount(evt.Meta.source_ip) > 0"
     # Actual's web client loads its schema migrations on startup, which
-    # http-sensitive-files reads as a .sql dump probe.
-    - "evt.Meta.target_fqdn startsWith 'actual.' && evt.Meta.http_status == '200' && evt.Meta.http_path matches '^/data/migrations/[0-9]+_[a-z0-9_]+[.]sql$'"
+    # http-sensitive-files reads as a .sql dump probe; a cached client
+    # revalidates them and gets 304s.
+    - "evt.Meta.target_fqdn startsWith 'actual.' && evt.Meta.http_status in ['200', '304'] && evt.Meta.http_path matches '^/data/migrations/[0-9]+_[a-z0-9_]+[.]sql$'"
     # Git's smart-HTTP client asks for refs anonymously and retries with
     # credentials on the 401, which http-generic-bf reads as a failed login.
     # A request that sent credentials still counts, so guessing is still seen.
