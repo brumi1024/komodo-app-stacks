@@ -5,10 +5,6 @@ services:
     container_name: caddy-home
     env_file:
       - "${KOMODO_ENV_FILE:-.env}"
-    volumes:
-      - ./${CADDY_INSTANCE}/config/Caddyfile:/etc/caddy/Caddyfile:ro
-      - ${CONFIG_DIR}/${CADDY_INSTANCE}/data:/data
-      - ${CONFIG_DIR}/${CADDY_INSTANCE}/config:/config
     networks:
       - default
       - home-ingress

@@ -15,7 +15,7 @@ file_paths = [
     "home/docker-compose.yaml",
 ]
 config_files = [
-  { path = "home/config/Caddyfile", requires = "Redeploy" }
+  { path = "home/config/Caddyfile", requires = "Restart" }
 ]
 environment = """
 KOMODO_ENV_FILE=.env.caddy-home

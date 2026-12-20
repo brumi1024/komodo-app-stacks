@@ -57,21 +57,19 @@ Don't `docker compose up` manually on target hosts.
 - Every stack must set a unique `env_file_path` relative to its `run_directory`.
 - If a Compose service uses `env_file`, reference `${KOMODO_ENV_FILE:-.env}` and set `KOMODO_ENV_FILE` to the same path inside that stack's `environment` block.
 
-### Config-file-only changes need a restart, not a deploy
+### Config-file-only changes restart the stack
 
 Komodo's Deploy runs `docker compose up -d`, which does nothing when the Compose file itself is unchanged.
-A change to a `config_files` entry - most often a Caddyfile - therefore leaves the old process running with its old configuration, while Komodo records the stack as deployed at the new commit.
-The stack reads as current at the right hash while the running service is stale.
+A `config_files` entry marked `requires = "Redeploy"` therefore leaves the old process running with its old configuration, while Komodo records the stack as deployed at the new commit.
 
-Neither Deploy nor Restart pulls the repository.
-The linked repo is refreshed by the resource sync, which normally runs from the push webhook, so a restart issued straight after a push can apply the previous commit.
-
-After changing a Caddyfile or any other `config_files` entry, run the `komodo-app-stacks` **sync** to pull, then **Restart** that stack to apply.
-Deploy is a no-op here because the Compose file itself has not changed.
+Mark every `config_files` entry that the service reads only at start with `requires = "Restart"`.
+On a push, the `Deploy if changed` procedure runs the resource sync and then `DeployStackIfChanged`, which sees the changed file, pulls the linked repository on the host, and restarts the stack.
+A commit that also changes the Compose file takes the deploy path instead, and Compose recreates the container only if that service's definition changed.
 
 Mount the config *directory* rather than an individual file.
-A `git pull` replaces files instead of editing them, so a single-file bind mount keeps resolving to the old, now-unlinked inode and a restart alone would not help.
-Do not add a more-specific single-file mount in an instance override, because Compose retains it alongside the base directory mount.
+A `git pull` replaces files instead of editing them, so a single-file bind mount keeps resolving to the old, now-unlinked inode and a restart would not pick up the change.
+Do not add a more-specific single-file mount in an instance override, because Compose keeps it alongside the base directory mount.
+Where the service expects files beside ones it owns, mount a subdirectory, as CrowdSec's `parsers/s02-enrich/homelab` does next to the hub's symlinks.
 
-The Home Caddy override currently has such a legacy single-file mount.
-Treat it as an implementation issue to remove before relying on Restart alone for Home Caddyfile changes.
+`scripts/validate_stacks.py` rejects both a `Redeploy` config file and a single-file bind of a repository file.
+To apply a config change by hand, run the `komodo-app-stacks` sync first, since neither Deploy nor Restart on its own is guaranteed to pull, then Restart the stack.

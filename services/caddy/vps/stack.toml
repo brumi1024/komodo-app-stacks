@@ -15,7 +15,7 @@ file_paths = [
     "vps/docker-compose.yaml",
 ]
 config_files = [
-  { path = "vps/config/Caddyfile", requires = "Redeploy" }
+  { path = "vps/config/Caddyfile", requires = "Restart" }
 ]
 environment = """
 KOMODO_ENV_FILE=.env.caddy-vps

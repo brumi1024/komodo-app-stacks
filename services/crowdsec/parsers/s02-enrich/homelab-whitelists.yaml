@@ -1,5 +1,4 @@
-# Mounted as a single file into s02-enrich so the hub symlinks beside it stay
-# visible. Whitelisted events are dropped before any scenario sees them.
+# Whitelisted events are dropped before any scenario sees them.
 name: homelab/whitelists
 description: "Keep remediation and known application traffic out of detection"
 filter: "evt.Meta.log_type == 'http_access-log'"

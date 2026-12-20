@@ -29,11 +29,14 @@ def resolve_path(path: str, run_directory: Path) -> Path:
     return run_directory / path
 
 
-def declared_variables(environment: str) -> set[str]:
+def environment_values(environment: str) -> dict[str, str]:
     return {
-        line.split("=", 1)[0].strip()
-        for line in environment.splitlines()
-        if "=" in line and not line.lstrip().startswith("#")
+        key.strip(): value.strip()
+        for key, _, value in (
+            line.partition("=")
+            for line in environment.splitlines()
+            if "=" in line and not line.lstrip().startswith("#")
+        )
     }
 
 
@@ -92,6 +95,36 @@ def validate_volumes(compose_file: Path, declared: set[str]) -> list[str]:
     return errors
 
 
+def validate_config_mounts(
+    compose_file: Path, run_directory: Path, environment: dict[str, str]
+) -> list[str]:
+    """Reject bind mounts of a single repository file.
+
+    A `git pull` replaces a file rather than editing it, so a single-file bind
+    keeps the old inode and no restart picks up the change. Mount the
+    containing directory instead.
+    """
+    errors: list[str] = []
+
+    for entry in volume_entries(compose_file.read_text()):
+        source = entry.split(":", 1)[0]
+        if not source.startswith("./"):
+            continue
+        resolved = INTERPOLATION.sub(
+            lambda match: environment.get(match.group(1), match.group(0)), source
+        )
+        if "${" in resolved or "[[" in resolved:
+            continue
+        if (run_directory / resolved).is_file():
+            errors.append(
+                f"{compose_file.relative_to(ROOT)}: volume {entry} binds a single "
+                "file, which keeps its old inode after a git pull; mount its "
+                "directory instead"
+            )
+
+    return errors
+
+
 def validate_stack_file(stack_file: Path) -> list[str]:
     errors: list[str] = []
     try:
@@ -127,6 +160,13 @@ def validate_stack_file(stack_file: Path) -> list[str]:
                 errors.append(
                     f"{stack_file.relative_to(ROOT)}: missing {path.relative_to(ROOT)}"
                 )
+            if config_file.get("requires", "None").lower() == "redeploy":
+                errors.append(
+                    f"{stack_file.relative_to(ROOT)}: config file "
+                    f"{config_file['path']} requires Redeploy, which Komodo runs "
+                    "as a plain compose up that leaves the container untouched; "
+                    'use requires = "Restart"'
+                )
 
         env_file_path = config.get("env_file_path")
         if env_file_path and any(
@@ -142,10 +182,13 @@ def validate_stack_file(stack_file: Path) -> list[str]:
                     f"{expected_assignment}"
                 )
 
-        declared = declared_variables(config.get("environment", ""))
+        environment = environment_values(config.get("environment", ""))
         for compose_file in compose_files:
             if compose_file.is_file():
-                errors.extend(validate_volumes(compose_file, declared))
+                errors.extend(validate_volumes(compose_file, set(environment)))
+                errors.extend(
+                    validate_config_mounts(compose_file, run_directory, environment)
+                )
 
         if missing or shutil.which("docker") is None:
             continue

@@ -15,7 +15,7 @@ file_paths = [
     "sequoia/docker-compose.yaml",
 ]
 config_files = [
-  { path = "sequoia/config/Caddyfile", requires = "Redeploy" }
+  { path = "sequoia/config/Caddyfile", requires = "Restart" }
 ]
 environment = """
 KOMODO_ENV_FILE=.env.caddy-sequoia
