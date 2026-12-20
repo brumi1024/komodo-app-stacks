@@ -60,7 +60,7 @@ Don't `docker compose up` manually on target hosts.
 ### Config-file-only changes restart the stack
 
 Komodo's Deploy runs `docker compose up -d`, which does nothing when the Compose file itself is unchanged.
-A `config_files` entry marked `requires = "Redeploy"` therefore leaves the old process running with its old configuration, while Komodo records the stack as deployed at the new commit.
+Up to Komodo 2.3, a `config_files` entry marked `requires = "Redeploy"` therefore left the old process running with its old configuration, while Komodo recorded the stack as deployed at the new commit; 2.4 force-recreates the container instead, but a full deploy is still more than a config change needs.
 
 Mark every `config_files` entry that the service reads only at start with `requires = "Restart"`.
 On a push, the `Deploy if changed` procedure runs the resource sync and then `DeployStackIfChanged`, which sees the changed file, pulls the linked repository on the host, and restarts the stack.
@@ -71,5 +71,13 @@ A `git pull` replaces files instead of editing them, so a single-file bind mount
 Do not add a more-specific single-file mount in an instance override, because Compose keeps it alongside the base directory mount.
 Where the service expects files beside ones it owns, mount a subdirectory, as CrowdSec's `parsers/s02-enrich/homelab` does next to the hub's symlinks.
 
-`scripts/validate_stacks.py` rejects both a `Redeploy` config file and a single-file bind of a repository file.
+`scripts/validate_stacks.py` rejects a single-file bind of a repository file, and a `Redeploy` config file other than the Dockerfile of a stack that builds.
+
+### Stacks that build their image
+
+Komodo never rebuilds a Compose `build:` image by itself: `compose up` reuses the existing image, and `DeployStackIfChanged` only compares the compose and config files, so a Dockerfile change or a version held in a Komodo variable never reached the Caddy edges, which ran a stale build for months.
+A stack with a `build:` service therefore sets `run_build = true`, which builds before the running container is touched, and lists its Dockerfile in `config_files` with `requires = "Redeploy"`, so a change to it triggers a full deploy with a forced recreate.
+Pin every build input in the Dockerfile itself, such as the Caddy version as an `ARG` default, never in a Komodo variable, since a variable change triggers no deploy.
+The validator enforces both settings for any stack whose Compose files contain `build:`.
+Docker hosts without buildx build with the legacy builder, so keep Dockerfiles free of BuildKit-only syntax.
 To apply a config change by hand, run the `komodo-app-stacks` sync first, since neither Deploy nor Restart on its own is guaranteed to pull, then Restart the stack.

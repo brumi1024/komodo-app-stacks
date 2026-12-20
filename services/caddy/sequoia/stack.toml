@@ -7,6 +7,8 @@ server = "docker-seq"
 poll_for_updates = true
 auto_update = true
 destroy_before_deploy = false
+# Komodo never rebuilds a `build:` image on its own: build on every deploy, before the running container is touched.
+run_build = true
 linked_repo = "app-stacks"
 env_file_path = ".env.caddy-sequoia"
 run_directory = "services/caddy"
@@ -15,16 +17,15 @@ file_paths = [
     "sequoia/docker-compose.yaml",
 ]
 config_files = [
-  { path = "sequoia/config/Caddyfile", requires = "Restart" }
+  { path = "sequoia/config/Caddyfile", requires = "Restart" },
+  # A change to the build is a Redeploy, so Komodo rebuilds the image and recreates the container.
+  { path = "caddy-build/Dockerfile", requires = "Redeploy" },
 ]
 environment = """
 KOMODO_ENV_FILE=.env.caddy-sequoia
 
 # Caddy instance identifier for data/config directories
 CADDY_INSTANCE=sequoia
-
-# Caddy version for build
-CADDY_VERSION=[[CADDY_VERSION]]
 
 # Configuration directory
 CONFIG_DIR=[[CONFIG_DIR]]

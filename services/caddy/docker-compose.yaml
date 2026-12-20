@@ -10,8 +10,6 @@ services:
     build:
       context: ./caddy-build
       dockerfile: Dockerfile
-      args:
-        CADDY_VERSION: ${CADDY_VERSION:?CADDY_VERSION must be set}
     ports:
       - ${PORT_CADDY_HTTP}:80
       - ${PORT_CADDY_HTTPS}:443

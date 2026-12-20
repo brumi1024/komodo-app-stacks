@@ -1,4 +1,5 @@
-ARG CADDY_VERSION
+# renovate: datasource=docker depName=caddy
+ARG CADDY_VERSION=2.11.9
 
 FROM caddy:${CADDY_VERSION}-builder-alpine AS builder
 
