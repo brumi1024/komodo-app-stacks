@@ -56,13 +56,8 @@ Don't `docker compose up` manually on target hosts.
 
 - Every stack must set a unique `env_file_path` relative to its `run_directory`.
 - If a Compose service uses `env_file`, reference `${KOMODO_ENV_FILE:-.env}` and set `KOMODO_ENV_FILE` to the same path inside that stack's `environment` block.
-
-### Deploys that wait for the health check
-
-`extra_args = ["--wait", "--wait-timeout 180"]` makes a deploy succeed only once every service with a health check is healthy.
-A container that turns unhealthy, exits or misses the timeout fails the deploy, Komodo keeps the stack's last successful deploy on record, and the next push to `main` retries it.
-The new container stays in place after a failure; nothing rolls back by itself.
-Only `tautulli` uses this.
+- `extra_args = ["--wait", "--wait-timeout 180"]` fails a deploy whose services do not all become healthy, or running where they have no health check; only `tautulli` uses it.
+  After a failure the new container stays in place, Komodo keeps the last successful deploy on record, and the next push to `main` retries.
 
 ### Config-file-only changes restart the stack
 
