@@ -1,0 +1,3 @@
+# Stacks whose failed Renovate patch update is undone automatically, by scripts/undo in homelab-infra.
+# Never list a login, edge or alerting stack, or one with its own database server.
+stacks = ["tautulli", "evcc", "actualbudget"]

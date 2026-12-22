@@ -6,6 +6,7 @@ tags = ["finance", "personal", "budgeting"]
 server = "docker"
 poll_for_updates = true
 auto_update = true
+extra_args = ["--wait", "--wait-timeout 180"]
 linked_repo = "app-stacks"
 env_file_path = ".env.actualbudget"
 run_directory="services/actualbudget"

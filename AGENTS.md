@@ -58,8 +58,14 @@ Don't `docker compose up` manually on target hosts.
 
 - Every stack must set a unique `env_file_path` relative to its `run_directory`.
 - If a Compose service uses `env_file`, reference `${KOMODO_ENV_FILE:-.env}` and set `KOMODO_ENV_FILE` to the same path inside that stack's `environment` block.
-- `extra_args = ["--wait", "--wait-timeout 180"]` fails a deploy whose services do not all become healthy, or running where they have no health check; only `tautulli` uses it.
+- `extra_args = ["--wait", "--wait-timeout 180"]` fails a deploy whose services do not all become healthy, or running where they have no health check; the stacks in `undo-stacks.toml` use it.
   After a failure the new container stays in place, Komodo keeps the last successful deploy on record, and the next push to `main` retries.
+
+### Undoing a failed Renovate patch
+
+`undo-stacks.toml` lists the stacks whose failed Renovate patch update is undone automatically: a script in `homelab-infra` (`docs/renovate-undo.md`) merges a pull request that restores the previous version and runs a full deploy.
+Only low-risk stacks without a database server belong there, and Renovate may only ever automerge images of stacks on that list.
+The validator requires `--wait`, one Compose file and a health check for each of them.
 
 ### Config file changes redeploy the stack
 
