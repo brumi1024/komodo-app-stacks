@@ -14,8 +14,8 @@ file_paths = [
     "docker-compose.yaml",
 ]
 config_files = [
-  { path = "acquis.d/caddy.yaml", requires = "Restart" },
-  { path = "parsers/s02-enrich/homelab-whitelists.yaml", requires = "Restart" },
+  { path = "acquis.d/caddy.yaml", requires = "Redeploy" },
+  { path = "parsers/s02-enrich/homelab-whitelists.yaml", requires = "Redeploy" },
 ]
 
 environment = """
