@@ -16,6 +16,7 @@ It reads local container labels over the private `monitoring-control` network an
 The remote proxy ports must be protected by the host firewall so only the VPS can reach them.
 Every monitor on a known Docker host sits under that host's group monitor in `services/autokuma/config/`, which alone notifies ntfy, so a host outage arrives as one alert naming each service it took down.
 Each remote group also holds a Docker engine check against that host's socket proxy, so the root cause shows up as a child of its own; Uptime Kuma cannot check the host it runs on, so the VPS group has none.
+The `Renovate undo` push monitor goes down when the undo script described in `AGENTS.md` has not finished a run for an hour.
 
 Remote applications continue to use full MagicDNS names when traffic crosses hosts.
 The VPS is the public edge for every site and forwards `*.home` and `*.seq` to that site's Caddy over Tailscale, preserving the original `Host` header.

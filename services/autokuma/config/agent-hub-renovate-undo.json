@@ -1,0 +1,8 @@
+{
+  "type": "push",
+  "name": "Renovate undo",
+  "description": "Down when the undo script on agent-hub has not finished a run for an hour.",
+  "push_token": "{{ get_env(name='AUTOKUMA__ENV__RENOVATE_UNDO_PUSH_TOKEN') | json_escape }}",
+  "interval": 3600,
+  "tag_names": [{"name": "site", "value": "home"}, {"name": "host", "value": "agent-hub"}]
+}

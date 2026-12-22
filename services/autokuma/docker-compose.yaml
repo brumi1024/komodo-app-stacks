@@ -23,6 +23,7 @@ services:
       # The static resolver monitors address the DNS nodes by MagicDNS name.
       AUTOKUMA__ENV__TAILNET: ${AUTOKUMA__ENV__TAILNET}
       AUTOKUMA__ENV__AGENT_HUB_WEBHOOK_TOKEN: ${AUTOKUMA__ENV__AGENT_HUB_WEBHOOK_TOKEN}
+      AUTOKUMA__ENV__RENOVATE_UNDO_PUSH_TOKEN: ${AUTOKUMA__ENV__RENOVATE_UNDO_PUSH_TOKEN}
       AUTOKUMA__ENV__PORT_SOCKY_PROXY: ${AUTOKUMA__ENV__PORT_SOCKY_PROXY}
       # Default monitor settings applied to every monitor this instance creates.
       # The static ntfy provider is reconciled from config/ntfy.json.
