@@ -171,6 +171,76 @@
       "matchUpdateTypes": ["major"],
       "matchPackageNames": ["!/^ghcr\\.io\\/immich-app\\//", "!/^henrygd\\/beszel/"],
       "groupName": null
+    },
+    {
+      "description": "Renovate reads a push date, which the release age needs, only from Docker Hub. These images are published there with the same digests, so only the lookup moves. This rule and the ones below stay last, because the rules above match the original names.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "docker.stirlingpdf.com/stirlingtools/stirling-pdf",
+        "ghcr.io/gethomepage/homepage",
+        "ghcr.io/koenkk/zigbee2mqtt",
+        "ghcr.io/tautulli/tautulli",
+        "ghcr.io/tecnativa/docker-socket-proxy",
+        "/^lscr\\.io\\/linuxserver\\//"
+      ],
+      "overridePackageName": "docker.io/{{{replace '^[^/]+/' '' packageName}}}"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/astral-sh/uv"],
+      "overridePackageName": "docker.io/astral/uv"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/paperless-ngx/paperless-ngx"],
+      "overridePackageName": "docker.io/paperlessngx/paperless-ngx"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/pocket-id/pocket-id"],
+      "overridePackageName": "docker.io/pocketid/pocket-id"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/seerr-team/seerr"],
+      "overridePackageName": "docker.io/seerr/seerr"
+    },
+    {
+      "description": "Not on Docker Hub, so the date is that of the GitHub release. Never pin these by digest: this datasource would write a Git commit where the image digest belongs.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/blakeblackshear/frigate",
+        "ghcr.io/karakeep-app/karakeep"
+      ],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "{{{replace '^[^/]+/' '' packageName}}}",
+      "versioning": "docker",
+      "extractVersion": "^v(?<version>.+)$"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/tinyauthapp/tinyauth"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "tinyauthapp/tinyauth",
+      "versioning": "docker"
+    },
+    {
+      "description": "Runs a release candidate, which docker versioning never moves off.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/bigboot/autokuma"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "BigBoot/AutoKuma",
+      "versioning": "semver",
+      "extractVersion": "^v(?<version>.+)$"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["codeberg.org/forgejo/forgejo"],
+      "overrideDatasource": "forgejo-releases",
+      "overridePackageName": "forgejo/forgejo",
+      "registryUrls": ["https://codeberg.org"],
+      "versioning": "docker",
+      "extractVersion": "^v(?<version>.+)$"
     }
   ],
   "customManagers": [
