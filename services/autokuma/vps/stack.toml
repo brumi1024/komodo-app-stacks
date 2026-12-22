@@ -7,6 +7,8 @@ server = "homelab-vps"
 poll_for_updates = true
 auto_update = true
 destroy_before_deploy = false
+# The health check fails whenever a monitored Docker host is offline, which its host monitor already reports.
+send_unhealthy_alerts = false
 linked_repo = "app-stacks"
 env_file_path = ".env.autokuma-vps"
 run_directory = "services/autokuma"
