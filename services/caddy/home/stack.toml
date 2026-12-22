@@ -5,7 +5,7 @@ tags = ["proxy", "reverse-proxy", "home", "caddy"]
 [stack.config]
 server = "docker"
 poll_for_updates = true
-auto_update = true
+auto_update = false
 destroy_before_deploy = false
 # Komodo never rebuilds a `build:` image on its own: build on every deploy, before the running container is touched.
 run_build = true
