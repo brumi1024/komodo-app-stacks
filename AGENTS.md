@@ -51,7 +51,9 @@ Services with multiple deployments (AutoKuma, Caddy, Nebula Sync, proxy, and Zig
 ## Deployment
 
 This repo is GitOps.
-Pushing to `main` triggers Komodo sync and auto-deploys stacks with `auto_update = true`.
+Pushing to `main` triggers the Komodo sync, then deploys every stack whose Compose file or `config_files` changed, whatever its `auto_update` value.
+`auto_update = true` additionally lets the nightly update redeploy a stack when its image tag was pushed again without a commit here.
+The login, edge and alerting stacks (Pocket ID, TinyAuth, the Caddy edges, CrowdSec, ntfy, Uptime Kuma) keep it off, so they change only through a merge.
 Don't `docker compose up` manually on target hosts.
 
 - Every stack must set a unique `env_file_path` relative to its `run_directory`.
