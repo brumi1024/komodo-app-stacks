@@ -17,7 +17,7 @@ file_paths = [
     "vps/docker-compose.yaml",
 ]
 config_files = [
-  { path = "vps/config/Caddyfile", requires = "Restart" },
+  { path = "vps/config/Caddyfile", requires = "Redeploy" },
   # A change to the build is a Redeploy, so Komodo rebuilds the image and recreates the container.
   { path = "caddy-build/Dockerfile", requires = "Redeploy" },
 ]

@@ -161,14 +161,12 @@ def validate_stack_file(stack_file: Path) -> list[str]:
                 errors.append(
                     f"{stack_file.relative_to(ROOT)}: missing {path.relative_to(ROOT)}"
                 )
-            if config_file.get("requires", "None").lower() == "redeploy" and not (
-                config.get("run_build") and path.name == "Dockerfile"
-            ):
+            if config_file.get("requires", "None").lower() == "restart":
                 errors.append(
                     f"{stack_file.relative_to(ROOT)}: config file "
-                    f"{config_file['path']} requires Redeploy, which only a "
-                    "build input of a run_build stack needs; a file the "
-                    'service reads at start uses requires = "Restart"'
+                    f"{config_file['path']} requires Restart, which Komodo "
+                    "skips when the same push changes a Compose file; use "
+                    'requires = "Redeploy"'
                 )
 
         if any(
