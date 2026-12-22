@@ -173,6 +173,17 @@
       "groupName": null
     },
     {
+      "description": "Patch updates of the stacks in undo-stacks.toml merge without review, because a failed deploy of one is undone automatically. Add an image only together with its stack there.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "docker.io/actualbudget/actual-server",
+        "evcc/evcc",
+        "ghcr.io/tautulli/tautulli"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
       "description": "Renovate reads a push date, which the release age needs, only from Docker Hub. These images are published there with the same digests, so only the lookup moves. This rule and the ones below stay last, because the rules above match the original names.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [

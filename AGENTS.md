@@ -65,6 +65,7 @@ Don't `docker compose up` manually on target hosts.
 
 `undo-stacks.toml` lists the stacks whose failed Renovate patch update is undone automatically: a script in `homelab-infra` (`docs/renovate-undo.md`) merges a pull request that restores the previous version and runs a full deploy.
 Only low-risk stacks without a database server belong there, and Renovate may only ever automerge images of stacks on that list.
+Their patch updates merge without review once they are seven days old and every check is green; turn that off in `renovate.json` while the undo script is not running.
 The validator requires `--wait`, one Compose file and a health check for each of them.
 
 ### Config file changes redeploy the stack
