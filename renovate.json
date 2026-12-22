@@ -8,7 +8,7 @@
   "labels": ["dependencies"],
   "configMigration": true,
   "automerge": false,
-  "minimumReleaseAge": "3 days",
+  "minimumReleaseAge": "7 days",
   "prConcurrentLimit": 5,
   "packageRules": [
     {
@@ -154,6 +154,23 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
       "allowedVersions": "<10.0.0"
+    },
+    {
+      "description": "These tags follow a moving major, so only the digest identifies the release that was reviewed.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "docker.io/library/postgres",
+        "docker.io/library/redis",
+        "binwiederhier/ntfy",
+        "louislam/uptime-kuma"
+      ],
+      "pinDigests": true
+    },
+    {
+      "description": "Every major gets its own pull request. Immich and Beszel are excluded because their server and companion images have to move together.",
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["!/^ghcr\\.io\\/immich-app\\//", "!/^henrygd\\/beszel/"],
+      "groupName": null
     }
   ],
   "customManagers": [
