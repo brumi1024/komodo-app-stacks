@@ -3,7 +3,7 @@ name: "paperless"
 services:
   paperless-broker:
     container_name: paperless-redis
-    image: docker.io/library/redis:8
+    image: docker.io/library/redis:8@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
     restart: unless-stopped
     volumes:
       - paperless-redisdata:/data
@@ -15,7 +15,7 @@ services:
 
   paperless-db:
     container_name: paperless-postgres
-    image: docker.io/library/postgres:18
+    image: docker.io/library/postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     restart: unless-stopped
     volumes:
       # Postgres 18+ images place the cluster in a major-versioned subdirectory,
