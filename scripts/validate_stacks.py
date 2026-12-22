@@ -21,6 +21,8 @@ VOLUMES_KEY = re.compile(r"^(\s*)volumes:\s*$")
 LIST_ITEM = re.compile(r"^(\s*)-\s+(.*)$")
 INTERPOLATION = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)([^}]*)\}")
 BUILD_KEY = re.compile(r"^\s+build:", re.MULTILINE)
+IMAGE_KEY = re.compile(r"^    image:", re.MULTILINE)
+HEALTHCHECK_KEY = re.compile(r"^    healthcheck:", re.MULTILINE)
 
 
 def resolve_path(path: str, run_directory: Path) -> Path:
@@ -308,12 +310,37 @@ def validate_repository_policy() -> list[str]:
     return errors
 
 
+def validate_undo_stacks() -> list[str]:
+    """An undo starts from a failed deploy, so an unhealthy container has to fail it."""
+    errors: list[str] = []
+    for name in tomllib.loads((ROOT / "undo-stacks.toml").read_text())["stacks"]:
+        stack_file = ROOT / "services" / name / "stack.toml"
+        entries = tomllib.loads(stack_file.read_text())["stack"] if stack_file.is_file() else []
+        config = next((entry["config"] for entry in entries if entry["name"] == name), None)
+        if config is None:
+            errors.append(f"undo-stacks.toml: services/{name}/stack.toml defines no stack {name}")
+            continue
+
+        files = config.get("file_paths", [])
+        if "--wait" not in " ".join(config.get("extra_args", [])).split() or len(files) != 1:
+            errors.append(f"undo-stacks.toml: {name} needs --wait in extra_args and exactly one Compose file")
+            continue
+
+        compose_file = resolve_path(files[0], ROOT / config.get("run_directory", "."))
+        text = compose_file.read_text()
+        if len(IMAGE_KEY.findall(text)) != len(HEALTHCHECK_KEY.findall(text)):
+            errors.append(f"undo-stacks.toml: every service of {name} needs an image and a health check")
+
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     stack_files = sorted((ROOT / "services").rglob("stack.toml"))
     for stack_file in stack_files:
         errors.extend(validate_stack_file(stack_file))
     errors.extend(validate_repository_policy())
+    errors.extend(validate_undo_stacks())
 
     if errors:
         for error in errors:

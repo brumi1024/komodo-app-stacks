@@ -7,6 +7,7 @@ server = "docker"
 poll_for_updates = true
 auto_update = true
 destroy_before_deploy = false
+extra_args = ["--wait", "--wait-timeout 180"]
 linked_repo = "app-stacks"
 env_file_path = ".env.evcc"
 file_paths = [

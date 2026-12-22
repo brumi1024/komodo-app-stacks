@@ -25,4 +25,11 @@ services:
       - kuma.evcc.http.url=http://docker.${TAILNET}:${PORT_EVCC_HTTP}
       - kuma.evcc.http.interval=60
       - kuma.__site="evcc"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://localhost:7070"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 5s
     restart: unless-stopped
