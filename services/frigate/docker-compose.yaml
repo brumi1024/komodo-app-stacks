@@ -5,6 +5,9 @@ services:
     container_name: frigate
     image: ghcr.io/blakeblackshear/frigate:0.18.4
     restart: unless-stopped
+    # go2rtc can log a camera's stream URL with its password, so these logs stay out of the journal, which is shipped.
+    logging:
+      driver: local
     shm_size: 512mb
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
