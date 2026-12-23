@@ -5,6 +5,25 @@
 	# Loopback only: containers on home-ingress share a network with this edge.
 	admin localhost:{$PORT_CADDY_ADMIN}
 
+	# An error line quotes the whole request, and applications take credentials in the query or in headers of their own.
+	log {
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					replace apikey REDACTED
+					replace apiKey REDACTED
+					replace api_key REDACTED
+					replace access_token REDACTED
+					replace token REDACTED
+					replace key REDACTED
+					replace X-Plex-Token REDACTED
+				}
+				request>headers delete
+			}
+		}
+	}
+
 	# Home Assistant mobile clients currently stall on HTTP/3 asset requests
 	# through this edge; keep the Home edge on TCP transports until isolated.
 	servers :443 {
