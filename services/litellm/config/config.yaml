@@ -1,0 +1,117 @@
+model_list:
+  - model_name: homelab/fast
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+    # A model without a price costs nothing against a key's budget.
+    model_info: &haiku
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000005
+      cache_creation_input_token_cost: 0.000000125
+      cache_creation_input_token_cost_above_1hr: 0.0000002
+      cache_read_input_token_cost: 0.00000001
+      input_cost_per_token_above_100k_tokens: 0.0000005
+      output_cost_per_token_above_100k_tokens: 0.0000025
+      cache_creation_input_token_cost_above_100k_tokens: 0.000000625
+      cache_creation_input_token_cost_above_1hr_above_100k_tokens: 0.000001
+      cache_read_input_token_cost_above_100k_tokens: 0.00000005
+
+  - model_name: homelab/smart
+    litellm_params:
+      model: anthropic/claude-opus-5-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+    model_info: &opus
+      input_cost_per_token: 0.000004
+      output_cost_per_token: 0.00002
+      cache_creation_input_token_cost: 0.000005
+      cache_creation_input_token_cost_above_1hr: 0.000008
+      cache_read_input_token_cost: 0.0000002
+
+  - model_name: homelab/code
+    litellm_params: &sonnet-params
+      model: anthropic/claude-sonnet-5-6
+      api_key: os.environ/ANTHROPIC_API_KEY
+    model_info: &sonnet
+      input_cost_per_token: 0.000002
+      output_cost_per_token: 0.00001
+      cache_creation_input_token_cost: 0.0000025
+      cache_creation_input_token_cost_above_1hr: 0.000004
+      cache_read_input_token_cost: 0.0000001
+
+  - model_name: homelab/vision
+    litellm_params: *sonnet-params
+    model_info: *sonnet
+
+  - model_name: openrouter/claude-haiku
+    litellm_params:
+      model: openrouter/anthropic/claude-haiku-5.5
+      api_key: os.environ/OPENROUTER_API_KEY
+    model_info:
+      <<: *haiku
+      access_groups: [openrouter]
+
+  - model_name: openrouter/claude-opus
+    litellm_params:
+      model: openrouter/anthropic/claude-opus-5.6
+      api_key: os.environ/OPENROUTER_API_KEY
+    model_info:
+      <<: *opus
+      access_groups: [openrouter]
+
+  - model_name: openrouter/claude-sonnet
+    litellm_params:
+      model: openrouter/anthropic/claude-sonnet-5.6
+      api_key: os.environ/OPENROUTER_API_KEY
+    model_info:
+      <<: *sonnet
+      access_groups: [openrouter]
+
+  - model_name: openrouter/gpt-luna
+    litellm_params:
+      model: openrouter/openai/gpt-6-luna
+      api_key: os.environ/OPENROUTER_API_KEY
+    model_info:
+      access_groups: [openrouter]
+      input_cost_per_token: 0.0000001
+      output_cost_per_token: 0.0000005
+      cache_creation_input_token_cost: 0.000000125
+      cache_read_input_token_cost: 0.00000001
+      input_cost_per_token_above_272k_tokens: 0.0000002
+      output_cost_per_token_above_272k_tokens: 0.00000075
+      cache_creation_input_token_cost_above_272k_tokens: 0.00000025
+      cache_read_input_token_cost_above_272k_tokens: 0.00000002
+
+  - model_name: openrouter/gpt-sol
+    litellm_params:
+      model: openrouter/openai/gpt-6.2-sol
+      api_key: os.environ/OPENROUTER_API_KEY
+    model_info:
+      access_groups: [openrouter]
+      input_cost_per_token: 0.000002
+      output_cost_per_token: 0.00001
+      cache_creation_input_token_cost: 0.0000025
+      cache_read_input_token_cost: 0.0000001
+      input_cost_per_token_above_272k_tokens: 0.000004
+      output_cost_per_token_above_272k_tokens: 0.000015
+      cache_creation_input_token_cost_above_272k_tokens: 0.000005
+      cache_read_input_token_cost_above_272k_tokens: 0.0000002
+
+router_settings:
+  num_retries: 1
+  fallbacks:
+    - homelab/fast: [openrouter/claude-haiku, openrouter/gpt-luna]
+    - homelab/smart: [openrouter/claude-opus, openrouter/gpt-sol]
+    - homelab/code: [openrouter/claude-sonnet, openrouter/gpt-sol]
+    - homelab/vision: [openrouter/claude-sonnet, openrouter/gpt-sol]
+
+litellm_settings:
+  drop_params: true
+  turn_off_message_logging: true
+  redact_messages_in_exceptions: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  store_prompts_in_spend_logs: false
+  # A failed request's error text can quote the prompt.
+  disable_error_logs: true
+  maximum_spend_logs_retention_period: 90d
