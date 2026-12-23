@@ -12,8 +12,8 @@ services:
       # Below this much free space it stops accepting logs, which leaves room for the other stacks.
       - -storage.minFreeDiskSpaceBytes=10GiB
       - -journald.streamFields=_HOSTNAME,_SYSTEMD_UNIT,CONTAINER_NAME
-      # A command line can carry a credential.
-      - -journald.ignoreFields=_CMDLINE
+      # A command line and the environment in a core dump can carry a credential.
+      - -journald.ignoreFields=_CMDLINE,COREDUMP_*
     ports:
       - "${PORT_VICTORIALOGS_HTTP}:9428"
     volumes:
