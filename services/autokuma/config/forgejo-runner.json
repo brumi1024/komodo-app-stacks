@@ -1,0 +1,8 @@
+{
+  "type": "push",
+  "name": "Forgejo runner",
+  "description": "Down when the CI runner has not passed its five-minute check for a quarter of an hour.",
+  "push_token": "{{ get_env(name='AUTOKUMA__ENV__FORGEJO_RUNNER_PUSH_TOKEN') | json_escape }}",
+  "interval": 900,
+  "tag_names": [{"name": "site", "value": "home"}, {"name": "host", "value": "forgejo-runner"}]
+}
