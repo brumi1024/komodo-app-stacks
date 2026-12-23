@@ -1,0 +1,21 @@
+[[stack]]
+name = "victorialogs"
+tags = ["monitoring", "logs"]
+
+[stack.config]
+server = "docker"
+poll_for_updates = true
+auto_update = false
+destroy_before_deploy = false
+extra_args = ["--wait", "--wait-timeout 120"]
+linked_repo = "app-stacks"
+env_file_path = ".env.victorialogs"
+file_paths = [
+    "services/victorialogs/docker-compose.yaml",
+]
+
+environment = """
+# Network configuration
+TAILNET=[[OP__KOMODO__COMMON__TAILNET]]
+PORT_VICTORIALOGS_HTTP=[[PORT_VICTORIALOGS_HTTP]]
+"""

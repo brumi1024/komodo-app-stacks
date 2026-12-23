@@ -96,6 +96,12 @@ value = "8090"
 is_secret = false
 
 [[variable]]
+name = "PORT_VICTORIALOGS_HTTP"
+description = "VictoriaLogs HTTP port, tailnet only"
+value = "9428"
+is_secret = false
+
+[[variable]]
 name = "PORT_HOMEASSISTANT_HTTP"
 description = "HA HTTP port"
 value = "8123"
