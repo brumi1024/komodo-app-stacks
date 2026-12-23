@@ -156,6 +156,13 @@
       "allowedVersions": "<10.0.0"
     },
     {
+      "description": "SearXNG releases almost daily as <date>-<commit>, and docker versioning reads the commit as a variant that never updates. One update a month is enough.",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/searxng/searxng"],
+      "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{1,2})\\.(?<patch>\\d{1,2})-[0-9a-f]+$",
+      "schedule": ["before 6am on the first day of the month"]
+    },
+    {
       "description": "These tags follow a moving major, so only the digest identifies the release that was reviewed.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
