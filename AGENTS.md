@@ -29,6 +29,9 @@ This file captures the non-obvious rules that aren't spelled out there.
 - Host port mappings are centralised in `common-vars.toml` as `PORT_*` variables.
   Add a new entry there before using it in a compose file; don't hardcode host ports.
 - Check for collisions before picking a default (e.g. grep `common-vars.toml`).
+- A tailnet-only service gets no Caddy route, because every home Caddy site is reachable through the VPS.
+  It publishes a port listed in `homelab_tailnet_only_ports` in the `homelab-infra` inventory, which closes it to everything but the tailnet, so that rule has to be live before the stack deploys.
+  Containers on the same host are refused on that port too: they join a shared external network with the service and call it by container name and container port.
 
 ## Adding a new stack
 

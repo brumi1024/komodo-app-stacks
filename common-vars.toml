@@ -216,8 +216,8 @@ value = "8887"
 is_secret = false
 
 [[variable]]
-name = "PORT_TESLAMATE_HTTP"
-description = "TeslaMate HTTP port"
+name = "PORT_LITELLM_HTTP"
+description = "LiteLLM HTTP port"
 value = "4000"
 is_secret = false
 
