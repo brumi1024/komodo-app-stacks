@@ -4,7 +4,7 @@ model_list:
       model: anthropic/claude-haiku-5-5
       api_key: os.environ/ANTHROPIC_API_KEY
     # A model without a price costs nothing against a key's budget.
-    model_info: &haiku
+    model_info:
       input_cost_per_token: 0.0000001
       output_cost_per_token: 0.0000005
       cache_creation_input_token_cost: 0.000000125
@@ -20,7 +20,7 @@ model_list:
     litellm_params:
       model: anthropic/claude-opus-5-6
       api_key: os.environ/ANTHROPIC_API_KEY
-    model_info: &opus
+    model_info:
       input_cost_per_token: 0.000004
       output_cost_per_token: 0.00002
       cache_creation_input_token_cost: 0.000005
@@ -42,67 +42,8 @@ model_list:
     litellm_params: *sonnet-params
     model_info: *sonnet
 
-  - model_name: openrouter/claude-haiku
-    litellm_params:
-      model: openrouter/anthropic/claude-haiku-5.5
-      api_key: os.environ/OPENROUTER_API_KEY
-    model_info:
-      <<: *haiku
-      access_groups: [openrouter]
-
-  - model_name: openrouter/claude-opus
-    litellm_params:
-      model: openrouter/anthropic/claude-opus-5.6
-      api_key: os.environ/OPENROUTER_API_KEY
-    model_info:
-      <<: *opus
-      access_groups: [openrouter]
-
-  - model_name: openrouter/claude-sonnet
-    litellm_params:
-      model: openrouter/anthropic/claude-sonnet-5.6
-      api_key: os.environ/OPENROUTER_API_KEY
-    model_info:
-      <<: *sonnet
-      access_groups: [openrouter]
-
-  - model_name: openrouter/gpt-luna
-    litellm_params:
-      model: openrouter/openai/gpt-6-luna
-      api_key: os.environ/OPENROUTER_API_KEY
-    model_info:
-      access_groups: [openrouter]
-      input_cost_per_token: 0.0000001
-      output_cost_per_token: 0.0000005
-      cache_creation_input_token_cost: 0.000000125
-      cache_read_input_token_cost: 0.00000001
-      input_cost_per_token_above_272k_tokens: 0.0000002
-      output_cost_per_token_above_272k_tokens: 0.00000075
-      cache_creation_input_token_cost_above_272k_tokens: 0.00000025
-      cache_read_input_token_cost_above_272k_tokens: 0.00000002
-
-  - model_name: openrouter/gpt-sol
-    litellm_params:
-      model: openrouter/openai/gpt-6.2-sol
-      api_key: os.environ/OPENROUTER_API_KEY
-    model_info:
-      access_groups: [openrouter]
-      input_cost_per_token: 0.000002
-      output_cost_per_token: 0.00001
-      cache_creation_input_token_cost: 0.0000025
-      cache_read_input_token_cost: 0.0000001
-      input_cost_per_token_above_272k_tokens: 0.000004
-      output_cost_per_token_above_272k_tokens: 0.000015
-      cache_creation_input_token_cost_above_272k_tokens: 0.000005
-      cache_read_input_token_cost_above_272k_tokens: 0.0000002
-
 router_settings:
   num_retries: 1
-  fallbacks:
-    - homelab/fast: [openrouter/claude-haiku, openrouter/gpt-luna]
-    - homelab/smart: [openrouter/claude-opus, openrouter/gpt-sol]
-    - homelab/code: [openrouter/claude-sonnet, openrouter/gpt-sol]
-    - homelab/vision: [openrouter/claude-sonnet, openrouter/gpt-sol]
 
 litellm_settings:
   drop_params: true
