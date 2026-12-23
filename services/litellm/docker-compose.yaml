@@ -40,6 +40,11 @@ services:
     volumes:
       - ./config:/app/config:ro
     labels:
+      - homepage.group=Administration
+      - homepage.name=LiteLLM
+      - homepage.icon=litlellm.svg
+      - homepage.href=http://docker.${TAILNET}:${PORT_LITELLM_HTTP}/ui/
+      - homepage.description=Model gateway usage and keys
       - kuma.litellm.http.name=LiteLLM
       - kuma.litellm.http.url=http://docker.${TAILNET}:${PORT_LITELLM_HTTP}/health/readiness
       - kuma.litellm.http.interval=60
@@ -51,10 +56,10 @@ services:
       DATABASE_PASSWORD: ${LITELLM_DB_PASSWORD}
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
       LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
+      UI_PASSWORD: ${LITELLM_UI_PASSWORD}
       ANTHROPIC_API_KEY: ${LITELLM_ANTHROPIC_API_KEY}
       OPENROUTER_API_KEY: ${LITELLM_OPENROUTER_API_KEY}
       LITELLM_MIGRATION_DIR: /tmp/litellm-migrations
-      DISABLE_ADMIN_UI: "true"
       NO_DOCS: "true"
       NO_OPENAPI: "true"
     read_only: true
