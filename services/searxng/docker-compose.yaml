@@ -1,0 +1,46 @@
+name: "searxng"
+
+services:
+  searxng:
+    container_name: searxng
+    image: docker.io/searxng/searxng:2026.12.16-8394d4f5b@sha256:dd79ab04f65f3a68b5fcf5530b6fb51958b2e1e965c9e771318571e600fcd5f2
+    restart: unless-stopped
+    # As root the entrypoint would try to chown the repository checkout.
+    user: "977:977"
+    ports:
+      - "${PORT_SEARXNG_HTTP}:8888"
+    volumes:
+      - ./config:/etc/searxng:ro
+      - searxng-cache:/var/cache/searxng
+    labels:
+      - homepage.group=Personal Apps
+      - homepage.name=SearXNG
+      - homepage.icon=searxng.svg
+      - homepage.href=http://docker.${TAILNET}:${PORT_SEARXNG_HTTP}
+      - homepage.description=Private metasearch
+      - kuma.searxng.http.name=SearXNG
+      - kuma.searxng.http.url=http://docker.${TAILNET}:${PORT_SEARXNG_HTTP}/healthz
+      - kuma.searxng.http.interval=60
+      - kuma.__site="searxng"
+    environment:
+      SEARXNG_PORT: "8888"
+      SEARXNG_SECRET: ${SEARXNG_SECRET_KEY}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8888/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+volumes:
+  searxng-cache:
+    name: searxng-cache
+    driver: local

@@ -1,0 +1,27 @@
+[[stack]]
+name = "searxng"
+tags = ["search", "ai"]
+
+[stack.config]
+server = "docker"
+poll_for_updates = true
+auto_update = false
+destroy_before_deploy = false
+extra_args = ["--wait", "--wait-timeout 180"]
+linked_repo = "app-stacks"
+env_file_path = ".env.searxng"
+file_paths = [
+    "services/searxng/docker-compose.yaml",
+]
+config_files = [
+  { path = "services/searxng/config/settings.yml", requires = "Redeploy" },
+]
+
+environment = """
+# Network configuration
+TAILNET=[[OP__KOMODO__COMMON__TAILNET]]
+PORT_SEARXNG_HTTP=[[PORT_SEARXNG_HTTP]]
+
+# Application secrets
+SEARXNG_SECRET_KEY=[[OP__KOMODO__SEARXNG__SECRET_KEY]]
+"""

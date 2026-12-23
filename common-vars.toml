@@ -244,3 +244,9 @@ name = "PORT_FORGEJO_SSH"
 description = "Forgejo git-over-SSH port"
 value = "2222"
 is_secret = false
+
+[[variable]]
+name = "PORT_SEARXNG_HTTP"
+description = "SearXNG HTTP port"
+value = "8888"
+is_secret = false
