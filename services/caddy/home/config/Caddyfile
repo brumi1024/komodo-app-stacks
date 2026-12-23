@@ -19,8 +19,7 @@
 					replace key REDACTED
 					replace X-Plex-Token REDACTED
 				}
-				request>headers>X-Api-Key delete
-				request>headers>X-Plex-Token delete
+				request>headers delete
 			}
 		}
 	}
