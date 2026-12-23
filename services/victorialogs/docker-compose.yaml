@@ -1,0 +1,50 @@
+name: "victorialogs"
+
+services:
+  victorialogs:
+    container_name: victorialogs
+    image: docker.io/victoriametrics/victoria-logs:v1.56.0@sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673
+    restart: unless-stopped
+    command:
+      - -storageDataPath=/vlogs
+      - -retentionPeriod=30d
+      - -retention.maxDiskSpaceUsageBytes=8GiB
+      # Below this much free space it stops accepting logs, which leaves room for the other stacks.
+      - -storage.minFreeDiskSpaceBytes=10GiB
+      - -journald.streamFields=_HOSTNAME,_SYSTEMD_UNIT,CONTAINER_NAME
+      # A command line can carry a credential.
+      - -journald.ignoreFields=_CMDLINE
+    ports:
+      - "${PORT_VICTORIALOGS_HTTP}:9428"
+    volumes:
+      - victorialogs-data:/vlogs
+    labels:
+      - homepage.group=Monitoring
+      - homepage.name=VictoriaLogs
+      - homepage.icon=victorialogs.svg
+      - homepage.href=http://docker.${TAILNET}:${PORT_VICTORIALOGS_HTTP}/select/vmui/
+      - homepage.description=Log search
+      - kuma.victorialogs.http.name=VictoriaLogs
+      - kuma.victorialogs.http.url=http://docker.${TAILNET}:${PORT_VICTORIALOGS_HTTP}/health
+      - kuma.victorialogs.http.interval=60
+      - kuma.__site="victorialogs"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "/victoria-logs-prod", "-healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+
+volumes:
+  victorialogs-data:
+    name: victorialogs-data
+    driver: local
