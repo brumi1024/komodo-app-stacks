@@ -1,8 +1,0 @@
-{
-  "type": "push",
-  "name": "Merge deploy",
-  "description": "Down when merge-deploy on agent-hub has not finished a run for an hour, so waiting work is not picked up. Look first at: systemctl --user status merge-deploy",
-  "push_token": "{{ get_env(name='AUTOKUMA__ENV__MERGE_DEPLOY_PUSH_TOKEN') | json_escape }}",
-  "interval": 3600,
-  "tag_names": [{"name": "site", "value": "home"}, {"name": "host", "value": "agent-hub"}]
-}
