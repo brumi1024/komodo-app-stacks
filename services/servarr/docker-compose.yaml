@@ -2,7 +2,7 @@ name: "servarr"
 
 services:
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:3.1.0
+    image: lscr.io/linuxserver/prowlarr:3.2.1
     container_name: prowlarr
     environment:
       - PUID=${PUID}
@@ -65,7 +65,7 @@ services:
       retries: 3
     restart: unless-stopped
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.3.1
+    image: lscr.io/linuxserver/qbittorrent:5.3.2
     container_name: qbittorrent
     volumes:
       - ${CONFIG_DIR}/qbittorrent:/config
@@ -100,7 +100,7 @@ services:
       - ${PORT_QBITTORRENT_TORRENTING}:6881/udp
     restart: unless-stopped
   radarr:
-    image: lscr.io/linuxserver/radarr:7.0.3
+    image: lscr.io/linuxserver/radarr:7.1.2
     container_name: radarr
     volumes:
       - ${CONFIG_DIR}/radarr:/config
