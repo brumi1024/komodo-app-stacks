@@ -79,6 +79,13 @@
 	}
 }
 
+# Tailnet and site LAN clients only; anything else gets a 404, including
+# requests the VPS forwards and direct IPv6.
+(private_only) {
+	@outside not client_ip 100.64.0.0/10 192.168.1.0/24
+	respond @outside 404
+}
+
 ##########################
 # Sequoia Site Services  #
 ##########################
@@ -92,6 +99,7 @@ homeassistant.seq.{$DOMAIN} {
 # Synology NAS
 zephyrus.seq.{$DOMAIN} {
 	import cloudflare
+	import private_only
 	reverse_proxy http://zephyrus.{$TAILNET}:{$PORT_ZEPHYRUS_HTTP}
 }
 
