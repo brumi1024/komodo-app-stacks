@@ -3,7 +3,7 @@ name: "searxng"
 services:
   searxng:
     container_name: searxng
-    image: docker.io/searxng/searxng:2026.12.18-f1f69fe65@sha256:992e08bf38881bbde050de6520b4f0c3bb766264e455b2629e2c202cd2fa3e44
+    image: docker.io/searxng/searxng:2026.12.25-f37dc91c1@sha256:9efabcf4302db415ea9fcd42450ac1e1d670356f07a879b45769f816bdd2fa60
     restart: unless-stopped
     # As root the entrypoint would try to chown the repository checkout.
     user: "977:977"
